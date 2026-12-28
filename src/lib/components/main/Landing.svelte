@@ -143,44 +143,44 @@
     {
       id: 'trade', title: 'Trade',
       apps: [
-        { name: 'DEX', text: 'Swap tokens, add liquidity and farm.', url: 'https://dex.mewfinance.com', img: 'dex.png', bg: 'bg-cyan-500' },
-        { name: 'Trading', text: 'Token prices, trades and DEX stats.', url: 'https://trading.mewfinance.com', img: 'trading.png', bg: 'bg-emerald-500' },
-        { name: 'NFT Mart', text: 'Buy and sell tokens and NFTs, one by one or in packs.', url: 'https://mart.mewfinance.com', img: 'nftmart.png', bg: 'bg-yellow-500' },
-        { name: 'Machina', text: 'On-chain limit orders and grids on Ergo.', url: 'https://machina.mewfinance.com', img: 'machina.png', bg: 'bg-[#05100c]' }
+        { name: 'DEX', text: 'Swap tokens and earn from pools.', url: 'https://dex.mewfinance.com', img: 'dex.png', bg: 'bg-cyan-500' },
+        { name: 'Trading', text: 'Token prices and trades at a glance.', url: 'https://trading.mewfinance.com', img: 'trading.png', bg: 'bg-emerald-500' },
+        { name: 'NFT Mart', text: 'Buy and sell NFTs, tokens and packs.', url: 'https://mart.mewfinance.com', img: 'nftmart.png', bg: 'bg-yellow-500' },
+        { name: 'Machina', text: 'Limit orders and grids that trade for you.', url: 'https://machina.mewfinance.com', img: 'machina.png', bg: 'bg-[#05100c]' }
       ]
     },
     {
       id: 'stablecoins', title: 'Stablecoins & loans',
       apps: [
-        { name: 'Bank', text: 'SigUSD and other stablecoins on Ergo.', url: 'https://bank.mewfinance.com', img: 'bank.png', bg: 'bg-purple-900' },
-        { name: 'Lend', text: 'Borrow against your tokens, or lend and earn interest.', url: 'https://lend.mewfinance.com', icon: 'fa-hand-holding-dollar', bg: 'bg-sky-700' }
+        { name: 'Bank', text: 'Get SigUSD and other Ergo stablecoins.', url: 'https://bank.mewfinance.com', img: 'bank.png', bg: 'bg-purple-900' },
+        { name: 'Lend', text: 'Borrow against your tokens, or lend and earn.', url: 'https://lend.mewfinance.com', icon: 'fa-hand-holding-dollar', bg: 'bg-sky-700' }
       ]
     },
     {
       id: 'projects', title: 'For projects',
       apps: [
-        { name: 'Fund', text: 'Raise funds for a project, or back one.', url: 'https://fund.mewfinance.com', img: 'fund.png', bg: 'bg-green-600' },
-        { name: 'Lock', text: 'Lock ERG and tokens until a set time.', url: 'https://lock.mewfinance.com', icon: 'fa-lock', bg: 'bg-orange-700' },
-        { name: 'Burn', text: 'Burn tokens and see every burn, with campaigns.', url: 'https://burn.mewfinance.com', icon: 'fa-fire', bg: 'bg-red-700' },
-        { name: 'Ergo Tools', text: 'Mint, burn, airdrop and consolidate.', url: 'https://tools.mewfinance.com', img: 'tools_gatos_erg.png', bg: 'bg-blue-500' },
-        { name: 'Cardano Tools', text: 'Mint and airdrop on Cardano.', url: 'https://ctools.mewfinance.com', img: 'tools_gatos_ada.png', bg: 'bg-orange-400' }
+        { name: 'Fund', text: 'Raise funds, or back an idea you like.', url: 'https://fund.mewfinance.com', img: 'fund.png', bg: 'bg-green-600' },
+        { name: 'Lock', text: 'Put tokens away until a date you pick.', url: 'https://lock.mewfinance.com', icon: 'fa-lock', bg: 'bg-orange-700' },
+        { name: 'Burn', text: 'Send tokens up in flames, for good.', url: 'https://burn.mewfinance.com', icon: 'fa-fire', bg: 'bg-red-700' },
+        { name: 'Ergo Tools', text: 'Mint, burn and airdrop tokens on Ergo.', url: 'https://tools.mewfinance.com', img: 'tools_gatos_erg.png', bg: 'bg-blue-500' },
+        { name: 'Cardano Tools', text: 'Mint and airdrop tokens on Cardano.', url: 'https://ctools.mewfinance.com', img: 'tools_gatos_ada.png', bg: 'bg-orange-400' }
       ]
     },
     {
       id: 'shop', title: 'Shop & pay',
       apps: [
-        { name: 'Phygital Store', text: 'Merch and items, paid in ERG or tokens.', url: 'https://store.mewfinance.com', img: 'mart.png', bg: 'bg-pink-600' },
-        { name: 'Payments', text: 'Create ERG and token payment requests.', url: 'https://payment.mewfinance.com', icon: 'fa-cash-register', bg: 'bg-purple-700' }
+        { name: 'Phygital Store', text: 'Merch and goodies for ERG or tokens.', url: 'https://store.mewfinance.com', img: 'mart.png', bg: 'bg-pink-600' },
+        { name: 'Payments', text: 'Get paid in ERG or tokens.', url: 'https://payment.mewfinance.com', icon: 'fa-cash-register', bg: 'bg-purple-700' }
       ]
     },
     {
       id: 'more', title: 'More',
       apps: [
-        { name: 'Mew Names', text: 'Register a .erg or .ergo name.', url: 'https://names.mewfinance.com', icon: 'fa-at', bg: 'bg-indigo-600' },
-        { name: 'Wallets', text: 'Paper wallets and vanity addresses.', url: 'https://wallets.mewfinance.com', icon: 'fa-wallet', bg: 'bg-yellow-500' },
-        { name: 'Bridge', text: 'Move supported NFTs between Ergo and Cardano.', url: 'https://bridge.mewfinance.com', img: 'bridge.png', bg: 'bg-teal-400' },
-        { name: 'Ergosanta', text: "Santa's list, checked by proof of work.", url: 'https://santa.mewfinance.com', img: 'santa.png', bg: 'bg-green-600' },
-        { name: 'Chain Gateway', text: 'Ergo node and explorer API, with live status.', url: 'https://chain.mewfinance.com', icon: 'fa-server', bg: 'bg-violet-600' }
+        { name: 'Mew Names', text: 'Get your own .erg or .ergo name.', url: 'https://names.mewfinance.com', icon: 'fa-at', bg: 'bg-indigo-600' },
+        { name: 'Wallets', text: 'Paper wallets and custom addresses.', url: 'https://wallets.mewfinance.com', icon: 'fa-wallet', bg: 'bg-yellow-500' },
+        { name: 'Bridge', text: 'Take supported NFTs to Cardano and back.', url: 'https://bridge.mewfinance.com', img: 'bridge.png', bg: 'bg-teal-400' },
+        { name: 'Ergosanta', text: 'Letters to Santa and gifts under the tree.', url: 'https://santa.mewfinance.com', img: 'santa.png', bg: 'bg-green-600' },
+        { name: 'Chain Gateway', text: 'The Ergo API for builders, with live status.', url: 'https://chain.mewfinance.com', icon: 'fa-server', bg: 'bg-violet-600' }
       ]
     }
   ];
@@ -279,13 +279,11 @@ const supportedChains = [
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {#each group.apps as app}
             <a class="app-card" href={app.url} target="_blank" rel="noopener noreferrer">
-              <span class="app-thumb {app.bg}" class:no-art={!app.img}>
+              <span class="app-thumb {app.bg}">
                 {#if app.img}
                   <img src={app.img} alt="" loading="lazy">
                 {:else}
-                  <i class="fa-solid fa-paw paw paw-1"></i>
-                  <i class="fa-solid fa-paw paw paw-2"></i>
-                  <span class="icon-badge"><i class="fa-solid {app.icon}"></i></span>
+                  <i class="fa-solid {app.icon}"></i>
                 {/if}
               </span>
               <span class="app-body">
@@ -473,75 +471,13 @@ const supportedChains = [
   align-items: center;
   justify-content: center;
   color: #fff;
-  font-size: 5rem;
+  font-size: 5.5rem;
 }
 
 .app-thumb img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-
-.no-art {
-  position: relative;
-  background-image:
-    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.28), transparent 42%),
-    radial-gradient(circle at 78% 85%, rgba(159, 4, 255, 0.45), transparent 55%);
-}
-
-.no-art::before {
-  content: '';
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  top: 0;
-  left: 0;
-  background: #fff;
-  box-shadow:
-    40px 30px 0 0 rgba(255, 255, 255, 0.9), 120px 60px 0 1px rgba(255, 255, 255, 0.7),
-    300px 40px 0 0 rgba(255, 255, 255, 0.8), 260px 150px 0 1px rgba(255, 255, 255, 0.6),
-    60px 180px 0 0 rgba(255, 255, 255, 0.7), 320px 200px 0 1px rgba(255, 255, 255, 0.8),
-    180px 25px 0 0 rgba(255, 255, 255, 0.6), 30px 110px 0 1px rgba(255, 255, 255, 0.5);
-}
-
-.paw {
-  position: absolute;
-  color: rgba(255, 255, 255, 0.14);
-  font-size: 2.2rem;
-}
-
-.paw-1 {
-  left: 12%;
-  bottom: 14%;
-  transform: rotate(-24deg);
-}
-
-.paw-2 {
-  right: 13%;
-  top: 14%;
-  font-size: 1.6rem;
-  transform: rotate(18deg);
-}
-
-.icon-badge {
-  position: relative;
-  width: 132px;
-  height: 132px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 4rem;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.16);
-  box-shadow: 0 0 40px rgba(255, 255, 255, 0.25), inset 0 0 24px rgba(255, 255, 255, 0.15);
-  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-  transition: transform 0.2s;
-}
-
-.app-card:hover .icon-badge {
-  transform: scale(1.06) rotate(-4deg);
 }
 
 .app-body {
