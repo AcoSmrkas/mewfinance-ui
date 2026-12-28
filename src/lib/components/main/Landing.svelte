@@ -279,13 +279,11 @@ const supportedChains = [
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {#each group.apps as app}
             <a class="app-card" href={app.url} target="_blank" rel="noopener noreferrer">
-              <span class="app-thumb {app.bg}" class:no-art={!app.img}>
+              <span class="app-thumb {app.bg}">
                 {#if app.img}
                   <img src={app.img} alt="" loading="lazy">
                 {:else}
-                  <i class="fa-solid fa-paw paw paw-1"></i>
-                  <i class="fa-solid fa-paw paw paw-2"></i>
-                  <span class="icon-badge"><i class="fa-solid {app.icon}"></i></span>
+                  <i class="fa-solid {app.icon}"></i>
                 {/if}
               </span>
               <span class="app-body">
@@ -473,75 +471,13 @@ const supportedChains = [
   align-items: center;
   justify-content: center;
   color: #fff;
-  font-size: 5rem;
+  font-size: 5.5rem;
 }
 
 .app-thumb img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-
-.no-art {
-  position: relative;
-  background-image:
-    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.28), transparent 42%),
-    radial-gradient(circle at 78% 85%, rgba(159, 4, 255, 0.45), transparent 55%);
-}
-
-.no-art::before {
-  content: '';
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  top: 0;
-  left: 0;
-  background: #fff;
-  box-shadow:
-    40px 30px 0 0 rgba(255, 255, 255, 0.9), 120px 60px 0 1px rgba(255, 255, 255, 0.7),
-    300px 40px 0 0 rgba(255, 255, 255, 0.8), 260px 150px 0 1px rgba(255, 255, 255, 0.6),
-    60px 180px 0 0 rgba(255, 255, 255, 0.7), 320px 200px 0 1px rgba(255, 255, 255, 0.8),
-    180px 25px 0 0 rgba(255, 255, 255, 0.6), 30px 110px 0 1px rgba(255, 255, 255, 0.5);
-}
-
-.paw {
-  position: absolute;
-  color: rgba(255, 255, 255, 0.14);
-  font-size: 2.2rem;
-}
-
-.paw-1 {
-  left: 12%;
-  bottom: 14%;
-  transform: rotate(-24deg);
-}
-
-.paw-2 {
-  right: 13%;
-  top: 14%;
-  font-size: 1.6rem;
-  transform: rotate(18deg);
-}
-
-.icon-badge {
-  position: relative;
-  width: 132px;
-  height: 132px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 4rem;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.16);
-  box-shadow: 0 0 40px rgba(255, 255, 255, 0.25), inset 0 0 24px rgba(255, 255, 255, 0.15);
-  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-  transition: transform 0.2s;
-}
-
-.app-card:hover .icon-badge {
-  transform: scale(1.06) rotate(-4deg);
 }
 
 .app-body {
