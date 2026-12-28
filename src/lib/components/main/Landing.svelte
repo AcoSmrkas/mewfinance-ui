@@ -143,44 +143,44 @@
     {
       id: 'trade', title: 'Trade',
       apps: [
-        { name: 'DEX', text: 'Swap tokens, add liquidity and farm.', url: 'https://dex.mewfinance.com', img: 'dex.png', bg: 'bg-cyan-500' },
-        { name: 'Trading', text: 'Token prices, trades and DEX stats.', url: 'https://trading.mewfinance.com', img: 'trading.png', bg: 'bg-emerald-500' },
-        { name: 'NFT Mart', text: 'Buy and sell tokens and NFTs, one by one or in packs.', url: 'https://mart.mewfinance.com', img: 'nftmart.png', bg: 'bg-yellow-500' },
-        { name: 'Machina', text: 'On-chain limit orders and grids on Ergo.', url: 'https://machina.mewfinance.com', img: 'machina.png', bg: 'bg-[#05100c]' }
+        { name: 'DEX', text: 'Swap tokens and earn from pools.', url: 'https://dex.mewfinance.com', img: 'dex.png', bg: 'bg-cyan-500' },
+        { name: 'Trading', text: 'Token prices and trades at a glance.', url: 'https://trading.mewfinance.com', img: 'trading.png', bg: 'bg-emerald-500' },
+        { name: 'NFT Mart', text: 'Buy and sell NFTs, tokens and packs.', url: 'https://mart.mewfinance.com', img: 'nftmart.png', bg: 'bg-yellow-500' },
+        { name: 'Machina', text: 'Limit orders and grids that trade for you.', url: 'https://machina.mewfinance.com', img: 'machina.png', bg: 'bg-[#05100c]' }
       ]
     },
     {
       id: 'stablecoins', title: 'Stablecoins & loans',
       apps: [
-        { name: 'Bank', text: 'SigUSD and other stablecoins on Ergo.', url: 'https://bank.mewfinance.com', img: 'bank.png', bg: 'bg-purple-900' },
-        { name: 'Lend', text: 'Borrow against your tokens, or lend and earn interest.', url: 'https://lend.mewfinance.com', icon: 'fa-hand-holding-dollar', bg: 'bg-sky-700' }
+        { name: 'Bank', text: 'Get SigUSD and other Ergo stablecoins.', url: 'https://bank.mewfinance.com', img: 'bank.png', bg: 'bg-purple-900' },
+        { name: 'Lend', text: 'Borrow against your tokens, or lend and earn.', url: 'https://lend.mewfinance.com', icon: 'fa-hand-holding-dollar', bg: 'bg-sky-700' }
       ]
     },
     {
       id: 'projects', title: 'For projects',
       apps: [
-        { name: 'Fund', text: 'Raise funds for a project, or back one.', url: 'https://fund.mewfinance.com', img: 'fund.png', bg: 'bg-green-600' },
-        { name: 'Lock', text: 'Lock ERG and tokens until a set time.', url: 'https://lock.mewfinance.com', icon: 'fa-lock', bg: 'bg-orange-700' },
-        { name: 'Burn', text: 'Burn tokens and see every burn, with campaigns.', url: 'https://burn.mewfinance.com', icon: 'fa-fire', bg: 'bg-red-700' },
-        { name: 'Ergo Tools', text: 'Mint, burn, airdrop and consolidate.', url: 'https://tools.mewfinance.com', img: 'tools_gatos_erg.png', bg: 'bg-blue-500' },
-        { name: 'Cardano Tools', text: 'Mint and airdrop on Cardano.', url: 'https://ctools.mewfinance.com', img: 'tools_gatos_ada.png', bg: 'bg-orange-400' }
+        { name: 'Fund', text: 'Raise funds, or back an idea you like.', url: 'https://fund.mewfinance.com', img: 'fund.png', bg: 'bg-green-600' },
+        { name: 'Lock', text: 'Put tokens away until a date you pick.', url: 'https://lock.mewfinance.com', icon: 'fa-lock', bg: 'bg-orange-700' },
+        { name: 'Burn', text: 'Send tokens up in flames, for good.', url: 'https://burn.mewfinance.com', icon: 'fa-fire', bg: 'bg-red-700' },
+        { name: 'Ergo Tools', text: 'Mint, burn and airdrop tokens on Ergo.', url: 'https://tools.mewfinance.com', img: 'tools_gatos_erg.png', bg: 'bg-blue-500' },
+        { name: 'Cardano Tools', text: 'Mint and airdrop tokens on Cardano.', url: 'https://ctools.mewfinance.com', img: 'tools_gatos_ada.png', bg: 'bg-orange-400' }
       ]
     },
     {
       id: 'shop', title: 'Shop & pay',
       apps: [
-        { name: 'Phygital Store', text: 'Merch and items, paid in ERG or tokens.', url: 'https://store.mewfinance.com', img: 'mart.png', bg: 'bg-pink-600' },
-        { name: 'Payments', text: 'Create ERG and token payment requests.', url: 'https://payment.mewfinance.com', icon: 'fa-cash-register', bg: 'bg-purple-700' }
+        { name: 'Phygital Store', text: 'Merch and goodies for ERG or tokens.', url: 'https://store.mewfinance.com', img: 'mart.png', bg: 'bg-pink-600' },
+        { name: 'Payments', text: 'Get paid in ERG or tokens.', url: 'https://payment.mewfinance.com', icon: 'fa-cash-register', bg: 'bg-purple-700' }
       ]
     },
     {
       id: 'more', title: 'More',
       apps: [
-        { name: 'Mew Names', text: 'Register a .erg or .ergo name.', url: 'https://names.mewfinance.com', icon: 'fa-at', bg: 'bg-indigo-600' },
-        { name: 'Wallets', text: 'Paper wallets and vanity addresses.', url: 'https://wallets.mewfinance.com', icon: 'fa-wallet', bg: 'bg-yellow-500' },
-        { name: 'Bridge', text: 'Move supported NFTs between Ergo and Cardano.', url: 'https://bridge.mewfinance.com', img: 'bridge.png', bg: 'bg-teal-400' },
-        { name: 'Ergosanta', text: "Santa's list, checked by proof of work.", url: 'https://santa.mewfinance.com', img: 'santa.png', bg: 'bg-green-600' },
-        { name: 'Chain Gateway', text: 'Ergo node and explorer API, with live status.', url: 'https://chain.mewfinance.com', icon: 'fa-server', bg: 'bg-violet-600' }
+        { name: 'Mew Names', text: 'Get your own .erg or .ergo name.', url: 'https://names.mewfinance.com', icon: 'fa-at', bg: 'bg-indigo-600' },
+        { name: 'Wallets', text: 'Paper wallets and custom addresses.', url: 'https://wallets.mewfinance.com', icon: 'fa-wallet', bg: 'bg-yellow-500' },
+        { name: 'Bridge', text: 'Take supported NFTs to Cardano and back.', url: 'https://bridge.mewfinance.com', img: 'bridge.png', bg: 'bg-teal-400' },
+        { name: 'Ergosanta', text: 'Letters to Santa and gifts under the tree.', url: 'https://santa.mewfinance.com', img: 'santa.png', bg: 'bg-green-600' },
+        { name: 'Chain Gateway', text: 'The Ergo API for builders, with live status.', url: 'https://chain.mewfinance.com', icon: 'fa-server', bg: 'bg-violet-600' }
       ]
     }
   ];
