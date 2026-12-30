@@ -177,7 +177,7 @@
     {
       id: 'more', title: 'More',
       apps: [
-        { name: 'Mew Names', text: 'Get your own .erg or .ergo name.', url: 'https://names.mewfinance.com', icon: 'fa-at', bg: 'bg-indigo-600' },
+        { name: 'Names', text: 'Get your own .erg or .ergo name.', url: 'https://names.mewfinance.com', icon: 'fa-at', bg: 'bg-indigo-600' },
         { name: 'Wallets', text: 'Paper wallets and custom addresses.', url: 'https://wallets.mewfinance.com', icon: 'fa-wallet', bg: 'bg-yellow-500' },
         { name: 'Bridge', text: 'Take supported NFTs to Cardano and back.', url: 'https://bridge.mewfinance.com', img: 'bridge.png', bg: 'bg-teal-400' },
         { name: 'Ergosanta', text: 'Letters to Santa and gifts under the tree.', url: 'https://santa.mewfinance.com', img: 'santa.png', bg: 'bg-green-600' },
