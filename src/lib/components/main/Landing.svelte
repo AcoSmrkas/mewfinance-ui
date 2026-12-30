@@ -160,6 +160,7 @@
       id: 'projects', title: 'For projects',
       apps: [
         { name: 'Fund', text: 'Raise funds, or back an idea you like.', url: 'https://fund.mewfinance.com', img: 'fund.png', bg: 'bg-green-600' },
+        { name: 'MewPump', text: 'Launch a token, or trade new ones.', url: 'https://pump.mewfinance.com', icon: 'fa-arrow-trend-up text-[#22d47b]', bg: 'bg-[#0d1211]' },
         { name: 'Lock', text: 'Put tokens away until a date you pick.', url: 'https://lock.mewfinance.com', icon: 'fa-lock', bg: 'bg-orange-700' },
         { name: 'Burn', text: 'Send tokens up in flames, for good.', url: 'https://burn.mewfinance.com', icon: 'fa-fire', bg: 'bg-red-700' },
         { name: 'Ergo Tools', text: 'Mint, burn and airdrop tokens on Ergo.', url: 'https://tools.mewfinance.com', img: 'tools_gatos_erg.png', bg: 'bg-blue-500' },

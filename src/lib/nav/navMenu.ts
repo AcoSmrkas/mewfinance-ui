@@ -36,6 +36,7 @@ export const navMenu: MenuCategory[] = [
       { label: "Names", url: "https://names.mewfinance.com/", isExternal: true },
       { label: "Wallets", url: "https://wallets.mewfinance.com/", isExternal: true },
       { label: "Fund", url: "https://fund.mewfinance.com/", isExternal: true },
+      { label: "Pump", url: "https://pump.mewfinance.com/", isExternal: true },
       { label: "NFT Bridge", url: "https://bridge.mewfinance.com/", isExternal: true },
       { label: "Ergo Tool Box", url: "https://tools.mewfinance.com/", isExternal: true },
       { label: "Cardano Tool Box", url: "https://ctools.mewfinance.com/", isExternal: true },
