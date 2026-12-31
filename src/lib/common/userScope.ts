@@ -21,7 +21,7 @@ export function registerScopeReset(fn: () => void) {
 }
 
 // Single clear-then-fetch entry point. Called at the TOP of every connected
-// address transition (handleAddressChange, disconnectErgoWallet) BEFORE the new
+// address transition (handleAddressChange, disconnectWallet) BEFORE the new
 // address is set, so the UI never shows a previous account's data while the new
 // account's data loads, and any in-flight per-address fetch is invalidated.
 export function resetUserScope() {

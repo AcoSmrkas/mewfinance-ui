@@ -1,4 +1,3 @@
-import { fetchContractBoxes } from "$lib/api-explorer/explorer.js";
 import { CONTRACT_CRC32, MAIN_PAGE_ITEMS, API_HOST } from '$lib/common/const.js';
 import { writable, get } from 'svelte/store';
 import axios from 'axios';
