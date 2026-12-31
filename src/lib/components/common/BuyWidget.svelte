@@ -124,7 +124,7 @@
     offer.royalties = [];
     if (offer.royaltyFee > 0) {
       try {
-        let rData = (await axios.get(`https://api.ergoplatform.com/api/v1/transactions/${offer.assets[0].mintTx}`)).data;
+        let rData = (await axios.get(`https://chain.mewfinance.com/explorer/api/v1/transactions/${offer.assets[0].mintTx}`)).data;
         const rInput = rData.inputs[0];
         if (rInput.additionalRegisters && rInput.additionalRegisters.R5 && rInput.additionalRegisters.R5.renderedValue) {
           const royaltyRenderedValue = rInput.additionalRegisters.R5.renderedValue;

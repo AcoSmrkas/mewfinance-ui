@@ -27,7 +27,7 @@ export function recordStakeAction(title: string, txId: string) {
 	]);
 }
 
-const TX_API = 'https://api.ergoplatform.com/api/v1/transactions/';
+const TX_API = 'https://chain.mewfinance.com/explorer/api/v1/transactions/';
 const DROP_AFTER_MS = 5 * 60_000; // never confirmed -> treat as dropped
 const RESOLVED_TTL_MS = 45_000; // keep confirmed/dropped visible briefly
 
