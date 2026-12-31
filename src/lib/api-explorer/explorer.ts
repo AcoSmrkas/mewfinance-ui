@@ -38,7 +38,7 @@ function nautilusfFriendlyBox(box) {
 }
 
 export async function fetchContractBoxFromTx(txid) {
-  const url = `https://api.ergoplatform.com/api/v1/transactions/${txid}`;
+  const url = `https://chain.mewfinance.com/explorer/api/v1/transactions/${txid}`;
   const response  = await fetch(url);
 
   if (response.status == 200) {
@@ -54,7 +54,7 @@ export async function fetchContractBoxFromTx(txid) {
 }
 
 export async function fetchContractBoxes(contract:string, offset:number) : Promise<Array<any>>{
-  const url = `https://api.ergoplatform.com/api/v1/boxes/unspent/byAddress/${contract}?offset=${offset}&limit=${ITEMS_PER_PAGE}`;
+  const url = `https://chain.mewfinance.com/explorer/api/v1/boxes/unspent/byAddress/${contract}?offset=${offset}&limit=${ITEMS_PER_PAGE}`;
   const response  = await fetch(url);
 
   if (response.status == 200) {
@@ -72,7 +72,7 @@ export async function fetchContractBoxes(contract:string, offset:number) : Promi
 }
 
 export async function fetchConfirmedBalance(address) {
-  const url = `https://api.ergoplatform.com/api/v1/addresses/${address}/balance/confirmed`;
+  const url = `https://chain.mewfinance.com/explorer/api/v1/addresses/${address}/balance/confirmed`;
   const response  = await fetch(url);
 
   if (response.status == 200) {
@@ -109,7 +109,7 @@ export async function fetchBoxes(address) {
 
 export async function getBlockHeight() {
   try {
-  const response = await axios.get('https://api.ergoplatform.com/api/v1/networkState');
+  const response = await axios.get('https://chain.mewfinance.com/explorer/api/v1/networkState');
 
   return response.data.height;
   } catch (error) {
