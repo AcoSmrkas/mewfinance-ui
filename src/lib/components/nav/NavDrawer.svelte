@@ -1,7 +1,8 @@
 <script lang="ts">
   import { createEventDispatcher, onMount, onDestroy } from 'svelte';
   import { goto } from '$app/navigation';
-  import { navMenu, isCurrentPage } from '$lib/nav/navMenu';
+  import { page } from '$app/stores';
+  import { navMenu, sitePages, isCurrentPage } from '$lib/nav/navMenu';
 
   export let isOpen = false;
 
@@ -87,6 +88,19 @@
 
   <!-- Menu Content -->
   <div class="drawer-content">
+    <!-- Phones only: wider screens have these in the top bar -->
+    <div class="menu-category d-md-none">
+      <h3 class="category-title">Mew Finance</h3>
+      <ul class="category-items">
+        {#each sitePages as { label, url }}
+          <li>
+            <a class="menu-item" class:current={$page.route.id === url} href={url} on:click={closeDrawer}>
+              <span class="item-label">{label}</span>
+            </a>
+          </li>
+        {/each}
+      </ul>
+    </div>
     {#each navMenu as category}
       <div class="menu-category">
         <h3 class="category-title">{category.name}</h3>
