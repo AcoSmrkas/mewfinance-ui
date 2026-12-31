@@ -9,6 +9,16 @@ export interface MenuCategory {
   items: MenuItem[];
 }
 
+// This site's own pages. The top bar shows them from 768px up, the menu below that.
+export const sitePages = [
+  { label: "Home", url: "/" },
+  { label: "Tokenomics", url: "/tokenomics" },
+  { label: "Kitties", url: "/kitties" },
+  { label: "Claim Kitty", url: "/claim" },
+  { label: "Get started", url: "/start" },
+  { label: "About", url: "/about" }
+];
+
 export const navMenu: MenuCategory[] = [
   {
     name: "DeFi & Trading dApps",

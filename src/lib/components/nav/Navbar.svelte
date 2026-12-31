@@ -1,20 +1,21 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { afterNavigate } from '$app/navigation';
   import { page } from '$app/stores';
   import WalletButton from './WalletButton.svelte';
   import NavDrawer from './NavDrawer.svelte';
   import QuickNavButton from './QuickNavButton.svelte';
+  import { sitePages } from '$lib/nav/navMenu';
 
   let menuOpen = false;
-  let pageName: string;
-
-  $: page.subscribe((value) => {
-    pageName = value.route.id.substr(1);
-  });
+  let quickNav: QuickNavButton;
 
   function closeMenu() {
     menuOpen = false;
   }
+
+  // The back button changes the page without a tap in the menu
+  afterNavigate(closeMenu);
 
   function handleScroll() {
     const navbar = document.getElementById('navbar');
@@ -49,19 +50,25 @@
       <img class="mew-logo" src="logo.png" alt="Mew Finance">
     </a>
 
-    <!-- Desktop Navigation Links (keeping for now, can be removed later) -->
+    <!-- Desktop Navigation Links (on phones they are in the menu) -->
     <ul class="gap-x-4 d-none d-md-flex nav-links" style="position: absolute; left: 50%; transform: translateX(-50%);">
-      <li class="text-lg {pageName == '' ? 'active' : ''}"><a href="/">Home</a></li>
-      <li class="text-lg {pageName == 'tokenomics' ? 'active' : ''}"><a href="/tokenomics">Tokenomics</a></li>
-      <li class="text-lg {pageName == 'kitties' ? 'active' : ''}"><a href="/kitties">Kitties</a></li>
-      <li class="text-lg {pageName == 'claim' ? 'active' : ''}"><a href="/claim">Claim Kitty</a></li>
-      <li class="text-lg {pageName == 'start' ? 'active' : ''}"><a href="/start">Get started</a></li>
-      <li class="text-lg {pageName == 'about' ? 'active' : ''}"><a href="/about">About</a></li>
+      {#each sitePages as { label, url }}
+        <li class="text-lg" class:active={$page.route.id === url}><a href={url}>{label}</a></li>
+      {/each}
     </ul>
 
-    <!-- Wallet Button -->
+    <!-- Wallet and phone menu buttons -->
     <div class="flex items-center gap-4" style="margin-left: auto; flex: 0 1 auto;">
       <WalletButton />
+      <button
+        type="button"
+        class="menu-btn d-md-none"
+        aria-label="Open menu"
+        aria-expanded={menuOpen}
+        on:click={() => quickNav.toggleMenu()}
+      >
+        <i class="fa-solid fa-bars"></i>
+      </button>
     </div>
   </div>
 </div>
@@ -70,7 +77,7 @@
 <NavDrawer isOpen={menuOpen} on:close={closeMenu} />
 
 <!-- Quick Navigation Button -->
-<QuickNavButton bind:menuOpen />
+<QuickNavButton bind:this={quickNav} bind:menuOpen />
 
 <style>
   .nav-links > li > a {
@@ -125,10 +132,24 @@
     transform: scale(1.05);
   }
 
+  /* 44px to tap; the side margins keep the icon level with the page edge */
+  .menu-btn {
+    width: 44px;
+    height: 44px;
+    margin: 0 -10px;
+    font-size: 28px;
+    color: white;
+  }
+
+  .menu-btn:hover {
+    color: var(--main-color);
+  }
+
   /* Mobile */
   @media (max-width: 768px) {
     .mew-logo {
       height: 48px;
+      object-fit: contain;
     }
   }
 </style>
