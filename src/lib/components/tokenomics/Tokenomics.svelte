@@ -1,6 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
-	import { clamp } from '$lib/utils/utils.js';
+	import { BUY_TOKEN_URL } from '$lib/common/const.js';
+	import TierBenefits from '$lib/components/common/TierBenefits.svelte';
   
 	const segments = [
 	  { name: 'Sales Reserve', percentage: 35, color: '#00FFFF' },
@@ -28,15 +29,19 @@
 	  },
 	  {
 		question: 'How do I obtain MEOW tokens?',
-		answer: 'You can obtain <span class="font-bold text-primary">MEOW</span> tokens through the official <a class="text-primary font-bold" href="https://dex.mewfinance.com/ergo/swap?base=0000000000000000000000000000000000000000000000000000000000000000&quote=d4f0192622b440afc09711aa0545eacd04d78ad3f8a063523f451e10d3d0e6ef&initialPoolId=02a3a726cbdf5d2c6ce2719e1c20cd2e9f3c6f3627dc5224550462dc4d3a336b" target="_new">MEOW DEX</a>.'
+		answer: `You can buy <span class="font-bold text-primary">MEOW</span> on <a class="text-primary font-bold" href="${BUY_TOKEN_URL}" target="_new">Mew DEX</a>.`
 	  },
 	  {
-		question: 'How do I obtain MEOW Kitty NFT?',
-		answer: `You can obtain <span class="font-bold text-primary">MEOW Kitty NFT</span> by having active <span class="font-bold text-primary">MEOW Tier 5</span> membership and heading over to the <a class="text-primary font-bold" href="claim">Claim Kitty</a> page.`
+		question: 'What does a MEOW Tier give me?',
+		answer: `Each tier takes 10% off the fees listed above, and <span class="font-bold text-primary">MEOW Tier 6</span> pays none of them. Sales on Mart and Merch go from 3% down to 2%. From <span class="font-bold text-primary">MEOW Tier 4</span> you also get a share of the revenue every quarter.`
+	  },
+	  {
+		question: 'How do I get a Mew Kitty NFT?',
+		answer: `Reach <span class="font-bold text-primary">MEOW Tier 5</span>, then claim one on the <a class="text-primary font-bold" href="claim">Claim Kitty</a> page.`
 	  },
 	  {
 		question: 'How do I qualify for quarterly revenue share?',
-		answer: `You can qualify for the quarterly revenue share by maintaining an active <span class="font-bold text-primary">MEOW Tier 4 or higher</span> membership or higher and ensuring your <span class="font-bold text-primary">MEOW Tier</span> membership remains active throughout the entire quarter.<br>For <span class="font-bold text-primary">MEOW Tier 6</span>, your <span class="font-bold text-primary">MEOW Kitty NFT</span> has to remain in your address for the entire quarter.<br>If your membership unlocks at any point during the quarter, you will be disqualified from receiving revenue share for that period.<br><br><span class="font-bold text-info">Quarter Dates:</span>
+		answer: `Hold <span class="font-bold text-primary">MEOW Tier 4 or higher</span> for the whole quarter. For <span class="font-bold text-primary">MEOW Tier 6</span>, your <span class="font-bold text-primary">Mew Kitty NFT</span> also has to stay in your wallet for the whole quarter.<br>MEOW you unlock during a quarter doesn't count for it.<br><br><span class="font-bold text-info">Quarter Dates:</span>
 <ol> <li>January 1st - March 31st</li> <li>April 1st - June 30th</li> <li>July 1st - September 30th</li> <li>October 1st - December 31st</li> </ol> `
 	  },
 	  {
@@ -99,15 +104,16 @@
 	}
   
 	let plans = [
-	  { name: "Tier 1", price: 5, mew: 15000 },
-	  { name: "Tier 2", price: 15, mew: 50000 },
-	  { name: "Tier 3", price: 45, mew: 150000 },
-	  { name: "Tier 4", price: 150, mew: 300000 },
-	  { name: "Tier 5", price: 300, mew: 500000 },
-	  { name: "Tier 6", price: 300, mew: 500000 }
+	  { name: "Tier 1", mew: 15000 },
+	  { name: "Tier 2", mew: 50000 },
+	  { name: "Tier 3", mew: 150000 },
+	  { name: "Tier 4", mew: 300000 },
+	  { name: "Tier 5", mew: 500000 },
+	  { name: "Tier 6", mew: 500000 }
 	];
   
 	let selectedPlan = plans[0]; // Default to Tier 1
+	$: tier = plans.indexOf(selectedPlan) + 1;
   
 	function selectPlan(plan) {
 	  selectedPlan = plan;
@@ -165,33 +171,16 @@
 		  {/each}
 		</div>
 		<div class="tier-details">
-		  <div class="tier-info">
-			<h4 class="text-lg mb-2"><b class="text-primary">{selectedPlan.name}</b> details:</h4>
-			<ul id="benefits-list">
-				<li class="benefits-list-item"><b><b class="text-primary">Mew DEX</b> fee:</b> {plans.indexOf(selectedPlan) == 5 ? 0 : 0.3 - 0.03 * clamp(plans.indexOf(selectedPlan) + 1, 0, 5)}%</li>
-				<li class="benefits-list-item"><b><b class="text-primary">Mew Mart</b> sale fee:</b> {3.0 - 0.2 * clamp(plans.indexOf(selectedPlan) + 1, 0, 5)}%</li>
-				<li class="benefits-list-item"><b><b class="text-primary">Mew Mart</b> list fee:</b> {plans.indexOf(selectedPlan) < 5 ? '0.03' : '0'} <b class="text-primary">ERG</b></li>
-				<li class="benefits-list-item"><b><b class="text-primary">Mew Mart</b> cancel fee:</b> {plans.indexOf(selectedPlan) < 5 ? '0.01' : '0'} <b class="text-primary">ERG</b></li>
-				{@html plans.indexOf(selectedPlan) < 3 ? '' : `<li class="benefits-list-item">Share of <b class="text-primary">Mew Mart</b>'s revenue as rewards every quarter</li>`}
-				{@html plans.indexOf(selectedPlan) < 5 ? '' : `<li class="benefits-list-item">Share of <b class="text-primary">Mew DEX</b>'s revenue as rewards every quarter</li>`}
-			</ul>
-		  </div>
 		  <div class="tier-action">
-			<p class="text-xl text-gray-200 mb-2">Lock requirement</p>
-			<p class="text-3xl font-bold mb-2 text-custom-yellow">{selectedPlan.mew.toLocaleString()} MEOW</p>
-			{#if plans.indexOf(selectedPlan) == 5}
-			<p class="text-3xl font-bold mb-3 text-custom-yellow">+1 MEOW NFT</p>
-			{:else}
-			<p class="text-3xl font-bold mb-3 text-custom-yellow"> </p>
-			{/if}
-			<!--
-			<p class="text-xl font-bold mb-4 text-custom-yellow">~{selectedPlan.price} ERG</p>
-			-->
-			<a href="/profile">
-			<button class="btn btn-primary btn-big w-100">
-			  Lock now
-			</button>
-			</a>
+			<div>
+			  <p class="mb-1 text-gray-200">Lock requirement</p>
+			  <p class="mb-0 text-2xl font-bold text-custom-yellow">{selectedPlan.mew.toLocaleString()} MEOW{tier === 6 ? ' + 1 Mew Kitty NFT' : ''}</p>
+			</div>
+			<a href="/profile"><button class="btn btn-primary btn-big">Lock now</button></a>
+		  </div>
+		  <div>
+			<h4 class="text-lg mb-2">You pay at <b class="text-primary">{selectedPlan.name}</b>:</h4>
+			<TierBenefits {tier} />
 		  </div>
 		</div>
 	  </div>
@@ -212,10 +201,6 @@
 
   
   <style>
-  	#benefits-list {
-  		list-style: square;
-  	}
-
   	:global(ul li::marker) {
     	color: var(--main-color);
   	}	
@@ -330,6 +315,14 @@
 	  gap: 1rem;
 	}
   
+	.tier-action {
+	  display: flex;
+	  flex-wrap: wrap;
+	  align-items: center;
+	  justify-content: space-between;
+	  gap: 1rem;
+	}
+  
 	.lock-button {
 	  width: 100%;
 	  padding: 0.75rem;
@@ -356,13 +349,6 @@
 		flex: 1;
 	  }
   
-	  .tier-details {
-		flex-direction: row;
-	  }
-  
-	  .tier-info, .tier-action {
-		flex: 1;
-	  }
 	}
   
   </style>

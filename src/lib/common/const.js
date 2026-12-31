@@ -2,6 +2,7 @@ export const ITEMS_PER_PAGE = 30;
 export const TOKEN_DECIMALS = 2;
 export const TOKEN_ID = 'd4f0192622b440afc09711aa0545eacd04d78ad3f8a063523f451e10d3d0e6ef';
 export const TOKEN_NAME = 'MEOW';
+export const BUY_TOKEN_URL = `https://dex.mewfinance.com/ergo/swap?base=${'0'.repeat(64)}&quote=${TOKEN_ID}`;
 
 //landing page and header navbar
 export const LOGO_TEXT = '<span style="color:cyan;font-family:Satisfy;font-size:1.3em;margin-right:3px;">Mew</span> Finance';
