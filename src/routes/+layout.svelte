@@ -3,7 +3,7 @@
 	import '../app.css';
 	import { onMount } from 'svelte';
 	import { beforeNavigate } from '$app/navigation';
-	import { reconnectErgoWallet } from '$lib/common/wallet';
+	import { reconnectWallet } from '$lib/common/wallet';
 	import { getPrices } from '$lib/utils/prices.js';
 	
 	import Navbar from '$lib/components/nav/Navbar.svelte';
@@ -23,7 +23,7 @@
 
 	onMount(async () => {
 		await getPrices(null);
-		await reconnectErgoWallet();
+		await reconnectWallet();
 		startStakeActivitySync();
 
 		ready = true;
