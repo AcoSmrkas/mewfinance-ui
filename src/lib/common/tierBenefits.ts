@@ -13,27 +13,25 @@ const flat = ({ usd }: Record<string, number>) => (usd > 0 ? dollars(usd) : 'Fre
 const percentage = ({ percent, minUsd }: Record<string, number>) =>
 	percent > 0 ? `${percent}%${minUsd > 0 ? `, at least ${dollars(minUsd)}` : ''}` : 'Free';
 
-/** Every fee a tier lowers, as [name, amount]. */
-export const tierFees = (fees: Fees): [string, string][] => [
-	['DEX swap', percentage(fees.dexSwap)],
-	['Bank swap', percentage(fees.bankSwap)],
-	['Mart and Merch sale', percentage(fees.sale)],
-	['Mart and Merch listing', flat(fees.list)],
-	['New campaign or launch', flat(fees.campaign)],
-	['Mint a token', flat(fees.mint)],
-	['Burn tokens', flat(fees.burn)],
-	[
-		'Airdrop',
-		fees.airdrop.usd > 0
-			? `${flat(fees.airdrop)} + ${dollars(fees.airdrop.perAddressUsd)} per address`
-			: 'Free'
-	],
-	['Consolidate boxes', flat(fees.merge)],
-	['Withdraw a delegation', flat(fees.withdrawDelegation)]
-];
+const airdrop = (fee: Record<string, number>) =>
+	fee.usd > 0 ? `${flat(fee)} + ${dollars(fee.perAddressUsd)} per address` : 'Free';
 
-/** Whose revenue the tier gets a share of every quarter. */
-export const tierRewards = (tier: number): string[] => [
-	...(tier >= 4 ? ['Mew Mart and our other dApps'] : []),
-	...(tier >= 6 ? ['Mew DEX'] : [])
-];
+/** What a tier pays and gets, as [name, value]. The amounts are "…" until the fees are here. */
+export function tierRows(tier: number, fees?: Fees): [string, string][] {
+	const show = (text: (fees: Fees) => string) => (fees ? text(fees) : '…');
+	const share = (from: number) => (tier >= from ? 'Every quarter' : `From Tier ${from}`);
+	return [
+		['DEX swap', show((f) => percentage(f.dexSwap))],
+		['Bank swap', show((f) => percentage(f.bankSwap))],
+		['Mart and Merch sale', show((f) => percentage(f.sale))],
+		['Mart and Merch listing', show((f) => flat(f.list))],
+		['New campaign or launch', show((f) => flat(f.campaign))],
+		['Mint a token', show((f) => flat(f.mint))],
+		['Burn tokens', show((f) => flat(f.burn))],
+		['Airdrop', show((f) => airdrop(f.airdrop))],
+		['Consolidate boxes', show((f) => flat(f.merge))],
+		['Withdraw a delegation', show((f) => flat(f.withdrawDelegation))],
+		['Share of dApp revenue', share(4)],
+		['Share of DEX revenue', share(6)]
+	];
+}

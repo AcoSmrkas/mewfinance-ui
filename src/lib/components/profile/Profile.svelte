@@ -1,6 +1,6 @@
 <script lang="ts">
   import MyOrders from "$lib/components/main/MyOrders.svelte";
-  import TierBenefits from '$lib/components/common/TierBenefits.svelte';
+  import TierPlans from '$lib/components/common/TierPlans.svelte';
   import { BUY_TOKEN_URL, TOKEN_DECIMALS, TOKEN_ID, TOKEN_NAME, CONTRACT, CONTRACT_CRC32, API_HOST } from '$lib/common/const.js';
   import { offers, selected_wallet_ergo, connected_wallet_address, mewTier, mewStaked } from "$lib/store/store";
   import { nFormatter, showCustomToast, getConnectedWalletAddress, isWalletConected, getCommonBoxIds } from '$lib/utils/utils.js';
@@ -157,26 +157,14 @@
   {#if walletConnected}
     <div class="flex flex-col sm:flex-row space-x-0 sm:space-x-3 space-y-3 sm:space-y-0">
       <div class="flex-1 form-group bg-form p-3 p-md-4 rounded-lg w-auto">
-          <div class="flex flex-col lg:flex-row space-x-0 lg:space-x-3 space-y-4 lg:space-y-0">
-            <div class="flex-1">
-              <h1 class="font-bold text-2xl mb-3 text-yellow-400">Info</h1>
-              <p><b class="inline-block w-[150px]"><span class="text-primary">{TOKEN_NAME}</span> tier:</b> {$mewTier}</p>
-              <p><b class="inline-block w-[150px]">Total <span class="text-primary">{TOKEN_NAME}</span> locked:</b> {nFormatter($mewStaked)}</p>
-            </div>
-            <div class="flex-1">
-              <h1 class="font-bold text-2xl mb-3 text-yellow-400">You pay</h1>
-              <TierBenefits tier={$mewTier} />
-            </div>
-          </div>
+          <h1 class="font-bold text-2xl mb-3 text-yellow-400">Info</h1>
+          <p><b class="inline-block w-[180px]"><span class="text-primary">{TOKEN_NAME}</span> tier:</b> {$mewTier}</p>
+          <p><b class="inline-block w-[180px]">Total <span class="text-primary">{TOKEN_NAME}</span> locked:</b> {nFormatter($mewStaked)}</p>
           {#if $mewTier != 6 && tiers.length != 0}
-            <div class="p-3 mt-4 rounded-lg">
-            <p class="mb-2"><b class="">Next <span class="text-primary">{TOKEN_NAME}</span> tier at:</b> {nFormatter(tiers[$mewTier].amount)} <span class="text-primary font-bold">{TOKEN_NAME}</span>{#if $mewTier == 5} + <a href="kitties"><span class="text-primary font-bold">Mew Kitty NFT</span></a> {/if}</p>
-            <h1 class="font-bold text-xl mb-2 text-yellow-400">Then you pay</h1>
-            <div class="mb-3"><TierBenefits tier={$mewTier + 1} /></div>
+            <p class="mb-3"><b class="inline-block w-[180px]">Next <span class="text-primary">{TOKEN_NAME}</span> tier at:</b> {nFormatter(tiers[$mewTier].amount)} <span class="text-primary font-bold">{TOKEN_NAME}</span>{#if $mewTier == 5} + <a href="kitties"><span class="text-primary font-bold">Mew Kitty NFT</span></a> {/if}</p>
             <a target="_new" href={BUY_TOKEN_URL}>
-              <button class="btn btn-primary mx-auto block mb-2">Buy</button>
+              <button class="btn btn-primary mx-auto block">Buy</button>
             </a>
-            </div>
           {/if}
       </div>
       <div class="flex-1 form-group bg-form  p-3 p-md-4 rounded-lg w-auto" style="height: fit-content;">
@@ -192,6 +180,11 @@
         <button class="btn btn-primary block mx-auto" on:click={stake}>Lock</button>
       </form>
       </div>
+    </div>
+
+    <div class="bg-form p-3 p-md-4 rounded-lg mt-3 mb-4">
+      <h1 class="font-bold text-2xl mb-3 text-yellow-400">Your fees</h1>
+      <TierPlans />
     </div>
 
     <h2 class="section-title text-3xl font-bold text-white pt-2">My Locks</h2>

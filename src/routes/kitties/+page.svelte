@@ -3,7 +3,6 @@
     import { onMount } from "svelte";
 	import { API_HOST } from '$lib/common/const.js';
 	import Loading from "$lib/components/common/Loading.svelte";
-	import TierBenefits from "$lib/components/common/TierBenefits.svelte";
 	import axios from 'axios';
 
     let isLoading = true;
@@ -39,10 +38,7 @@
 
 	<p>More than just an undeniably rare piece of art, the ​​<span class="text-primary font-bold">Mew Kitty NFT</span> serves as the gateway to unlocking the most exclusive <span class="text-primary font-bold">MEOW Tier 6</span>.</p>
 
-	<p><span class="text-primary font-bold">MEOW</span> holders who lockup 500,000 <span class="text-primary font-bold">MEOW</span> and hold a <span class="text-primary font-bold">Mew Kitty NFT</span> can become <span class="text-primary font-bold">MEOW Tier 6</span> members, giving them access to a wide range of enhanced DeFi benefits:</p>
-	<br>
-
-	<div class="max-w-[600px]"><TierBenefits tier={6} /></div>
+	<p>Lock 500,000 <span class="text-primary font-bold">MEOW</span> and hold a <span class="text-primary font-bold">Mew Kitty NFT</span> for free swaps, listings, launches, mints, burns and airdrops, plus a share of the revenue every quarter. <a class="text-primary font-bold whitespace-nowrap" href="/tokenomics">All tiers and fees</a></p>
 
 	<br>
 	<h2 class="mb-2 font-bold text-2xl text-primary">Founders Edition</h2>

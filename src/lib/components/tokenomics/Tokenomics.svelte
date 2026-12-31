@@ -1,39 +1,23 @@
 <script>
 	import { onMount } from 'svelte';
 	import { BUY_TOKEN_URL } from '$lib/common/const.js';
-	import TierBenefits from '$lib/components/common/TierBenefits.svelte';
+	import TierPlans from '$lib/components/common/TierPlans.svelte';
   
 	const segments = [
-	  { name: 'Sales Reserve', percentage: 35, color: '#00FFFF' },
-	  { name: 'Liquidity Reserve', percentage: 15, color: '#FFD700' },
-	  { name: 'Team + Marketing', percentage: 20, color: '#FF69B4' },
-	  { name: 'Reserve (Locked)', percentage: 30, color: '#9370DB' },
+	  { name: 'Sales Reserve', percentage: 35, color: '#00FFFF', use: `For sales events throughout the platform's lifecycle.` },
+	  { name: 'Liquidity Reserve', percentage: 15, color: '#FFD700', use: `For DEX liquidity throughout the platform's lifecycle.` },
+	  { name: 'Team + Marketing', percentage: 20, color: '#FF69B4', use: 'For the development and marketing of the platform.' },
+	  { name: 'Reserve (Locked)', percentage: 30, color: '#9370DB', use: 'For future uses, such as rewards and incentives.' },
 	];
 
 	const faqs = [
-	  {
-		question: 'What is the sales reserve?',
-		answer: `The sales reserve refers to the total allocation of <span class="font-bold text-primary">MEOW</span> tokens set aside for various sales events throughout the platform's lifecycle.`
-	  },
-	  {
-		question: 'What is the liquidity reserve?',
-		answer: `The liquidity reserve refers to the total allocation of <span class="font-bold text-primary">MEOW</span> tokens set aside for DEX liquidity throughout the platform's lifecycle.`
-	  },
-	  {
-		question: 'What is the team + marketing reserve?',
-		answer: 'The team + marketing reserve refers to the total allocation of <span class="font-bold text-primary">MEOW</span> tokens set aside for the development and marketing of the platform.'
-	  },
-	  {
-		question: 'What is the reserve (locked)?',
-		answer: 'The reserve (locked) refers to the total allocation of <span class="font-bold text-primary">MEOW</span> tokens set aside for future uses, such as rewards and incentives.'
-	  },
 	  {
 		question: 'How do I obtain MEOW tokens?',
 		answer: `You can buy <span class="font-bold text-primary">MEOW</span> on <a class="text-primary font-bold" href="${BUY_TOKEN_URL}" target="_new">Mew DEX</a>.`
 	  },
 	  {
 		question: 'What does a MEOW Tier give me?',
-		answer: `Each tier takes 10% off the fees listed above, and <span class="font-bold text-primary">MEOW Tier 6</span> pays none of them. Sales on Mart and Merch go from 3% down to 2%. From <span class="font-bold text-primary">MEOW Tier 4</span> you also get a share of the revenue every quarter.`
+		answer: `Each tier takes 10% off the fees listed above, and <span class="font-bold text-primary">MEOW Tier&nbsp;6</span> pays none of them. Sales on Mart and Merch go from 3% down to 2%. From <span class="font-bold text-primary">MEOW Tier&nbsp;4</span> you also get a share of the revenue every quarter.`
 	  },
 	  {
 		question: 'How do I get a Mew Kitty NFT?',
@@ -50,6 +34,11 @@
 	  }
 	];
   
+	// The page is drawn in the browser, so a link to /tokenomics#fees has to scroll by itself.
+	onMount(() => {
+	  if (location.hash === '#fees') document.getElementById('fees').scrollIntoView();
+	});
+
 	const size = 300;
 	const radius = size / 2;
 	const centerX = size / 2;
@@ -103,21 +92,6 @@
 	  }
 	}
   
-	let plans = [
-	  { name: "Tier 1", mew: 15000 },
-	  { name: "Tier 2", mew: 50000 },
-	  { name: "Tier 3", mew: 150000 },
-	  { name: "Tier 4", mew: 300000 },
-	  { name: "Tier 5", mew: 500000 },
-	  { name: "Tier 6", mew: 500000 }
-	];
-  
-	let selectedPlan = plans[0]; // Default to Tier 1
-	$: tier = plans.indexOf(selectedPlan) + 1;
-  
-	function selectPlan(plan) {
-	  selectedPlan = plan;
-	}
   </script>
 
 <div class="container top-margin text-custom-light mb-5">
@@ -145,49 +119,32 @@
 		  </div>
 		</div>
   	
-		<div class="allocation-details mt-3">
-		  {#each segments as segment}
-			<div class="allocation-item" class:selected={selectedSegment === segment}>
-			  <div class="color-indicator" style="background-color: {segment.color};"></div>
-			  <div class="allocation-text">
-				<span class="allocation-name">{segment.name}</span>
-				<span class="allocation-percentage">{segment.percentage}%</span>
-			  </div>
-			</div>
-		  {/each}
-		</div>
 	  </div>
-  
-	  <div class="tier-section bg-form rounded-lg p-6 ps-10">
-		<h3 class="text-xl mb-4 font-bold text-white">Choose your <span class="text-primary">MEOW Tier</span> plan:</h3>
-		<div class="tier-buttons mb-6">
-		  {#each plans as plan}
-		  <button
-			class="tier-button {selectedPlan === plan ? 'active' : ''}"
-			on:click={() => selectPlan(plan)}
-		  >
-			{plan.name}
-		  </button>
-		  {/each}
-		</div>
-		<div class="tier-details">
-		  <div class="tier-action">
-			<div>
-			  <p class="mb-1 text-gray-200">Lock requirement</p>
-			  <p class="mb-0 text-2xl font-bold text-custom-yellow">{selectedPlan.mew.toLocaleString()} MEOW{tier === 6 ? ' + 1 Mew Kitty NFT' : ''}</p>
+
+	  <div class="allocation-details">
+		{#each segments as segment}
+		  <div class="allocation-item">
+			<div class="color-indicator" style="background-color: {segment.color};"></div>
+			<div class="flex-1">
+			  <b class="text-white">{segment.name}</b>
+			  <p class="mb-0">{segment.use}</p>
 			</div>
-			<a href="/profile"><button class="btn btn-primary btn-big">Lock now</button></a>
+			<b class="text-xl text-white">{segment.percentage}%</b>
 		  </div>
-		  <div>
-			<h4 class="text-lg mb-2">You pay at <b class="text-primary">{selectedPlan.name}</b>:</h4>
-			<TierBenefits {tier} />
-		  </div>
-		</div>
+		{/each}
 	  </div>
 	</div>
 
-	<div class="w-100 bg-form rounded-lg p-6 mt-12">
-	  <h3 class="text-3xl mb-4 font-bold text-white">Questions & Answers</h3>
+	<div class="bg-form rounded-lg p-4 lg:p-6 mt-8 scroll-mt-28" id="fees">
+	  <div class="flex justify-between items-center gap-4 mb-4">
+		<h2 class="text-2xl mb-0 font-bold text-white">Current fees</h2>
+		<a href="/profile"><button class="btn btn-primary btn-big whitespace-nowrap">Lock now</button></a>
+	  </div>
+	  <TierPlans />
+	</div>
+
+	<div class="bg-form rounded-lg p-4 lg:p-6 mt-8">
+	  <h2 class="text-2xl mb-4 font-bold text-white">Questions & Answers</h2>
 	  <div class="space-y-5">
 	  {#each faqs as faq}
 		<div class="faq-item bg-bg p-4 rounded-lg">
@@ -256,99 +213,36 @@
 	}
   
 	.allocation-details {
-	  display: flex;
-	  flex-wrap: wrap;
-	  justify-content: center;
-	  gap: 1rem;
-	}
-  
-	.allocation-item {
-	  display: flex;
-	  align-items: center;
-	  background-color: var(--forms-bg);
-	  padding: 0.5rem;
-	  border-radius: 0.5rem;
+	  display: grid;
+	  gap: 0.75rem;
 	  width: 100%;
 	}
 
-	@media (min-width: 576px) {
-		.allocation-item {
-			width: 45%;
-		}
+	.allocation-item {
+	  display: flex;
+	  align-items: center;
+	  gap: 0.75rem;
+	  padding: 0.5rem 1rem;
+	  border-radius: 0.5rem;
+	  background-color: var(--forms-bg);
 	}
-  
+
 	.color-indicator {
+	  flex: none;
 	  width: 1rem;
 	  height: 1rem;
 	  border-radius: 50%;
-	  margin-right: 0.5rem;
 	}
-  
-	.tier-section {
-	  width: 100%;
-	  max-width: 600px;
-	}
-  
-	.tier-buttons {
-	  display: flex;
-	  flex-wrap: wrap;
-	  justify-content: center;
-	  gap: 0.5rem;
-	}
-  
-	.tier-button {
-	  padding: 0.5rem 1rem;
-	  border-radius: 0.25rem;
-	  background-color: var(--footer);
-	  color: #D3D0E7;
-	  transition: background-color 0.3s;
-	}
-  
-	.tier-button.active {
-	  background-color: var(--main-color);
-	  color: var(--background);
-	}
-  
-	.tier-details {
-	  display: flex;
-	  flex-direction: column;
-	  gap: 1rem;
-	}
-  
-	.tier-action {
-	  display: flex;
-	  flex-wrap: wrap;
-	  align-items: center;
-	  justify-content: space-between;
-	  gap: 1rem;
-	}
-  
-	.lock-button {
-	  width: 100%;
-	  padding: 0.75rem;
-	  border-radius: 0.5rem;
-	  font-weight: bold;
-	  transition: opacity 0.3s;
-	}
-  
-	.lock-button:hover {
-	  opacity: 0.9;
-	}
-  
+
 	@media (min-width: 768px) {
 	  .content {
 		flex-direction: row;
-		align-items: flex-start;
 	  }
-  
+
 	  .chart-section {
-		flex: 1;
+		flex: none;
+		width: 300px;
 	  }
-  
-	  .tier-section {
-		flex: 1;
-	  }
-  
 	}
   
   </style>
